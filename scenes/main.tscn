@@ -1,0 +1,128 @@
+[gd_scene load_steps=18 format=3 uid="uid://cx0waxqy7psoe"]
+
+[ext_resource type="PackedScene" uid="uid://yjt73u6m156v" path="res://scenes/background.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://d26ehy74r168u" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://7src5hrc52i4" path="res://scenes/slime.tscn" id="3_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://bdnrh7xa2hbi3" path="res://scenes/dude.tscn" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://hqgukoin2ow5" path="res://scenes/physics_dude.tscn" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bujokog7gnyq2" path="res://scenes/box.tscn" id="6_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://dm45n1uhkqoyk" path="res://assets/box.png" id="6_tefeu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tefeu"]
+size = Vector2(576, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbgi4"]
+size = Vector2(320, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_choun"]
+size = Vector2(33, 576)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ya4ey"]
+size = Vector2(33, 574.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6xl0"]
+size = Vector2(72, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tipki"]
+size = Vector2(72, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85g3d"]
+size = Vector2(112, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eb6dy"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trceg"]
+size = Vector2(1184, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a8y0u"]
+size = Vector2(257, 16)
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_sugp2")
+
+[node name="background" parent="." instance=ExtResource("1_o5qli")]
+
+[node name="dude" parent="." instance=ExtResource("4_jyhfs")]
+visible = false
+position = Vector2(880, 544)
+
+[node name="physics_dude" parent="." instance=ExtResource("5_tbgi4")]
+position = Vector2(712, 408)
+
+[node name="slime" parent="." instance=ExtResource("3_jyhfs")]
+position = Vector2(128, 560)
+scale = Vector2(2, 2)
+
+[node name="right_floor" type="StaticBody2D" parent="."]
+position = Vector2(272, 616)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="right_floor"]
+position = Vector2(16, -2)
+shape = SubResource("RectangleShape2D_tefeu")
+
+[node name="left_floor" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="left_floor"]
+position = Vector2(992, 612)
+shape = SubResource("RectangleShape2D_tbgi4")
+
+[node name="right_wall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="right_wall"]
+position = Vector2(0.5, 288)
+shape = SubResource("RectangleShape2D_choun")
+
+[node name="left_wall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="left_wall"]
+position = Vector2(1152, 288.75)
+shape = SubResource("RectangleShape2D_ya4ey")
+
+[node name="breach" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="breach"]
+position = Vector2(612, 575)
+shape = SubResource("RectangleShape2D_o6xl0")
+one_way_collision = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="breach"]
+position = Vector2(796, 575)
+shape = SubResource("RectangleShape2D_tipki")
+one_way_collision = true
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="breach"]
+position = Vector2(704, 580)
+shape = SubResource("RectangleShape2D_85g3d")
+one_way_collision = true
+
+[node name="box2" parent="." instance=ExtResource("6_o6xl0")]
+position = Vector2(552, 440)
+scale = Vector2(2, 2)
+
+[node name="box" type="StaticBody2D" parent="."]
+position = Vector2(848, 80)
+
+[node name="Sprite2D" type="Sprite2D" parent="box"]
+position = Vector2(-8, 224)
+scale = Vector2(3, 3)
+texture = ExtResource("6_tefeu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="box"]
+position = Vector2(-8, 224)
+shape = SubResource("RectangleShape2D_eb6dy")
+
+[node name="potolok" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="potolok"]
+position = Vector2(576, -4)
+shape = SubResource("RectangleShape2D_trceg")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(703.5, 648)
+shape = SubResource("RectangleShape2D_a8y0u")
+
+[connection signal="hitted_box" from="physics_dude" to="." method="_on_hit_box"]
+[connection signal="hitted_slime" from="physics_dude" to="." method="_on_physics_dude_hitted_slime"]
